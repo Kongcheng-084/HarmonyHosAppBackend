@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ocean.mapper.AppointmentMapper">
+    <select id="selectAppointmentRecords" resultType="com.ocean.vo.AppointmentRecordResponse">
+        SELECT
+            a.appointment_id AS appointmentId,
+            a.appointment_no AS appointmentNo,
+            d.dept_name AS deptName,
+            doc.name AS doctorName,
+            doc.title_level AS titleLevel,
+            a.visit_time AS visitTime,
+            a.status AS status,
+            a.appointment_type AS appointmentType
+        FROM appointment a
+        LEFT JOIN doctor doc ON a.doctor_id = doc.doctor_id
+        LEFT JOIN department d ON a.dept_id = d.dept_id
+        WHERE a.user_id = #{userId}
+        <if test="historyOnly != null and historyOnly">
+            AND a.status &gt;= 3
+        </if>
+        ORDER BY a.visit_time DESC, a.appointment_id DESC
+    </select>
+</mapper>

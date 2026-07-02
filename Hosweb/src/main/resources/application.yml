@@ -1,0 +1,24 @@
+server:
+  port: 9002
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: ZycTxy060623
+    url:  jdbc:mysql://localhost:3306/hosdatabase?serverTimezone=Asia/Shanghai&characterEncoding=utf8&useUnicode=true&useSSL=false&allowPublicKeyRetrieval=true
+    # 数据库连接池类型或数据源
+    type: com.alibaba.druid.pool.DruidDataSource
+    druid:
+      # 最大活动连接数量
+      max-active: 20
+      # 最大等待时间(单位:毫秒)
+      max-wait: 15000
+      # 最小连接数量
+      min-idle: 5
+  logging:
+    config: classpath:logback-spring.xml
+    charset:
+      console: UTF-8
+      file: UTF-8
+    level:
+    com.ocean: debug
